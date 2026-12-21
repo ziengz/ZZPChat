@@ -40,7 +40,7 @@ void LogicSystem::RegisterCallBack()
 		std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
 	_fun_callbacks[ID_HEART_BEAT_REQ] = std::bind(&LogicSystem::HeartBeatHandler,this,
 		std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
-	_fun_callbacks[ID_LOAD_CHAT_THREAD_REQ] = std::bind(&LogicSystem::)
+	//_fun_callbacks[ID_LOAD_CHAT_THREAD_REQ] = std::bind(&LogicSystem::);
 }
 
 void LogicSystem::PostMsgToQue(std::shared_ptr<LogicNode> msg)

@@ -52,6 +52,7 @@ public:
 		}
 		return _config_map[key];
 	}
+	//NRVO返回值优化
 	static ConfigMgr& Instance() {
 		static ConfigMgr configmgr;
 		return configmgr;

@@ -68,11 +68,12 @@ void CServer::on_timer(const boost::system::error_code& ec)
 	std::vector<std::shared_ptr<Session>> _expired_sessions;
 	int session_count = 0;
 	//线程锁拷贝_sessions
-	std::map<std::string, std::shared_ptr<Session>>session_copy;
+	std::map<std::string, std::shared_ptr<Session>>session_copy; 
 	{
 		std::lock_guard<std::mutex>lock(mutex_);
 		session_copy = _sessions;
 	}
+	//返回以秒为单位的系统时间
 	std::time_t now = std::time(nullptr);
 	for (auto iter = session_copy.begin(); iter != session_copy.end(); iter++) {
 		auto b_expired = iter->second->IsHeartbeatExpired(now);
@@ -81,6 +82,7 @@ void CServer::on_timer(const boost::system::error_code& ec)
 			_expired_sessions.push_back(iter->second);
 			continue;
 		}
+		// 如果没过期则session数量增加
 		session_count++;
 	}
 

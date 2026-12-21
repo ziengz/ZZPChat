@@ -7,6 +7,12 @@ UserMgr::~UserMgr()
 {
 }
 
+QString UserMgr::getToken()
+{
+    std::lock_guard<std::mutex> lck(_mtx);
+    return _token;
+}
+
 int UserMgr::GetUid()
 {
     return _user_info->_uid;

@@ -41,6 +41,18 @@ enum ReqId{
     ID_NOTIFY_OFF_LINE_REQ = 1021, //通知用户下线
     ID_HEART_BEAT_REQ = 1023,      //心跳请求
     ID_HEARTBEAT_RSP = 1024,       //心跳回复
+    ID_UPDATE_HEAD_ICON_REQ = 1025,  // 上传头像请求
+    ID_UPDATE_HEAD_ICON_RSP = 1026,  // 上传头像回复
+    ID_DOWN_LOAD_FILE_REQ = 1027,  // 下载文件请求
+    ID_DOWN_LOAD_FILE_RSP = 1028,  // 下载文件回复
+    ID_IMG_CHAT_MSG_REQ = 1035,            //图片聊天消息请求
+    ID_IMG_CHAT_MSG_RSP = 1036,           //图片聊天信息回复
+    ID_IMG_CHAT_UPLOAD_REQ = 1037,        //上传聊天图片资源
+    ID_IMG_CHAT_UPLOAD_RSP = 1038,        //上传聊天图片资源回复
+
+    ID_NOTIFY_IMG_CHAT_MSG_REQ = 1039   //通知用户图片聊天信息
+
+
 };
 
 //错误码
@@ -73,16 +85,32 @@ const int MIN_APPLY_LABEL_ED_LEN = 40;
 const QString add_prefix = "添加标签：";
 const int CHAT_COUNT_PRE_PAGE = 13;
 
+enum MsgStatus{
+    UN_READ = 0,  // 对反未读
+    SEND_FAILED= 1, // 发送失败
+    READED = 2, // 对方已读
+    UN_UPLOAD= 3 //未上传成功
+};
+
+//聊天形式，私聊和群聊
+enum class ChatFormType {
+    PRIVATE = 0,
+    GROUP = 1
+};
+
+//聊天消息类型，文本，图片，文件等
+enum class ChatMsgType {
+    TEXT = 0,
+    PIC = 1,
+    FILE = 2
+};
+
 //label状态
 enum ClickLbState{
     Normal = 0,
     Selected = 1
 };
-enum MsgStatus{
-    UN_READ = 0,      //未读
-    SEND_FAILE = 1,   //发送失败
-    READED = 2        //已读
-};
+
 
 struct ServerInfo{
     QString Host;
@@ -150,6 +178,23 @@ const std::vector<QString> names = {
     "Summer",
     "Candy",
     "Hunter"
+};
+
+// TCP文件上传包头长度
+#define FILE_UPDATE_HEAD_LEN 6
+// TCP ID长度
+#define FILE_UPDATE_ID_LEN 2
+// TCP长度字段长度
+#define FILE_UPDATE_LEN_LEN 4
+// 最大文件长度
+#define MAX_FILE_LEN 4096
+
+struct DownloadInfo{
+    QString _name;
+    int _total_size;
+    int _current_size;
+    int _seq;
+    QString _client_path;
 };
 
 #endif // GLOBAL_H

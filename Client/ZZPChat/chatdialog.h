@@ -55,7 +55,7 @@ private slots:
     void slot_add_auth_friend(std::shared_ptr<AuthInfo>auth_info);
     void slot_auth_rsp(std::shared_ptr<AuthRsp>auth_rsp);
     void slot_item_clicked(QListWidgetItem* item);
-    void slot_text_chat_msg(std::shared_ptr<TextChatMsg> msg);
+    void slot_text_chat_msg(std::shared_ptr<TextChatData> msg);
     void slot_append_send_chat_msg(std::shared_ptr<TextChatData> msgdata);
     void slot_jump_chat_item(std::shared_ptr<SearchInfo> si);
     void slot_jump_chat_item_from_infopage(std::shared_ptr<UserInfo> user_info);

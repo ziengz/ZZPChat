@@ -14,9 +14,9 @@ AddFriendApply::AddFriendApply(int from_uid, QString name, QString desc,
 
 }
 
-void FriendInfo::AppendChatMsgs(const std::vector<std::shared_ptr<TextChatData> > text_vec)
-{
-    for(const auto& text : text_vec){
-        _chat_msgs.push_back(text);
-    }
+void ChatThreadData::SetOtherId(int other_id){
+    _other_id = other_id;
+}
+int  ChatThreadData::GetOtherId(){
+    return _other_id;
 }

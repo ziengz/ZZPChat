@@ -22,9 +22,8 @@ public:
         return QSize(250,70);
     }
 
-    void SetInfo(std::shared_ptr<UserInfo>user_info);
-    void SetInfo(QString name, QString head, QString msg);
-    void SetInfo(std::shared_ptr<FriendInfo>friend_info);
+    void setChatData(std::shared_ptr<ChatThreadData> chat_data);
+    std::shared_ptr<ChatThreadData> getChatData();
     void ShowRedPoint(bool bshow);
     void updateLastMsg(std::vector<std::shared_ptr<TextChatData>>msgs);
     std::shared_ptr<UserInfo> GetUserInfo();
@@ -32,10 +31,7 @@ public:
 private:
 
     Ui::ChatUserWid *ui;
-    QString _name;
-    QString _head;
-    QString _msg;
-    std::shared_ptr<UserInfo>_user_info;
+    std::shared_ptr<ChatThreadData> _chat_data;
 };
 
 #endif // CHATUSERWID_H

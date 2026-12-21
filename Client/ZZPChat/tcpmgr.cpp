@@ -93,6 +93,8 @@ TcpMgr::TcpMgr():host_(""),port_(0),b_recv_pending(false),
         qDebug()<<"Disconnect from server";
         emit sig_connection_closed();
     });
+
+    // 连接发送信号用来发送消息
     connect(this,&TcpMgr::sig_send_data,this,&TcpMgr::slot_send_data);
     //注册消息
     initHandlers();
@@ -288,7 +290,7 @@ void TcpMgr::initHandlers()
             return;
         }
         qDebug()<<"receive text chat Notify Success";
-        auto msg_ptr = std::make_shared<TextChatMsg>(jsonObj["fromuid"].toInt(),jsonObj["touid"].toInt(),
+        auto msg_ptr = std::make_shared<TextChatData>(jsonObj["fromuid"].toInt(),jsonObj["touid"].toInt(),
                                                      jsonObj["text_array"].toArray());
         emit sig_text_chat_msg(msg_ptr);
 

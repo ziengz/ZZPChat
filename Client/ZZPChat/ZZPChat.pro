@@ -32,6 +32,7 @@ SOURCES += \
     contactuserlist.cpp \
     conuseritem.cpp \
     customizeedit.cpp \
+    filetcpmgr.cpp \
     findfaildlg.cpp \
     findsuccessdlg.cpp \
     friendinfopage.cpp \
@@ -78,6 +79,7 @@ HEADERS += \
     contactuserlist.h \
     conuseritem.h \
     customizeedit.h \
+    filetcpmgr.h \
     findfaildlg.h \
     findsuccessdlg.h \
     friendinfopage.h \

@@ -15,6 +15,7 @@ public:
     friend class singleton<UserMgr>;
     ~UserMgr();
 
+    QString getToken();
     void SetToken(QString token);
     void setUserInfo(std::shared_ptr<UserInfo> user_info);
     int GetUid();
@@ -25,7 +26,7 @@ public:
     std::shared_ptr<UserInfo>GetUserInfo();
     std::vector<std::shared_ptr<ApplyInfo>> GetApplyList();
     bool CheckFriendById(int uid);
-    std::shared_ptr<FriendInfo>GetFriendById(int uid);
+    std::shared_ptr<UserInfo>GetFriendById(int uid);
     void AddApplyList(std::shared_ptr<ApplyInfo>apply_list);
     bool AlreadyApply(int uid);
     void AddFriend(std::shared_ptr<AuthRsp> auth_rsp);
@@ -38,13 +39,14 @@ public:
     //更新已加载用户数量
     void UpdateChatLoadedCount();
     //加载从数据库中得到的好友列表
-    std::vector<std::shared_ptr<FriendInfo>>GetChatListPrePage();
-    std::vector<std::shared_ptr<FriendInfo>>GetConListPrePage();
+    std::vector<std::shared_ptr<UserInfo>>GetChatListPrePage();
+    std::vector<std::shared_ptr<UserInfo>>GetConListPrePage();
 
 
 
 private:
     UserMgr();
+    std::mutex _mtx;
     QString _name;
     QString _token;
     int _uid;
@@ -52,8 +54,8 @@ private:
     int _contact_loaded;
     std::shared_ptr<UserInfo>_user_info;
     std::vector<std::shared_ptr<ApplyInfo>> _apply_list;
-    std::vector<std::shared_ptr<FriendInfo>>_friend_list;
-    QMap<int,std::shared_ptr<FriendInfo>>_friend_map;
+    std::vector<std::shared_ptr<UserInfo>>_friend_list;
+    QMap<int,std::shared_ptr<UserInfo>>_friend_map;
 };
 
 #endif // USERMGR_H
